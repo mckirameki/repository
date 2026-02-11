@@ -9,6 +9,14 @@ import { i18n } from '.'
 export const getLocaleOnServer = (): Locale => {
   // @ts-expect-error locales are readonly
   const locales: string[] = i18n.locales
+  const normalizedLocales = locales.filter((locale) => {
+    try {
+      return Intl.getCanonicalLocales(locale).length > 0
+    }
+    catch {
+      return false
+    }
+  })
 
   let languages: string[] | undefined
   // get locale from cookie
@@ -24,6 +32,15 @@ export const getLocaleOnServer = (): Locale => {
   }
 
   // match locale
-  const matchedLocale = match(languages, locales, i18n.defaultLocale) as Locale
+  const supportedLanguages = languages.filter((language) => {
+    try {
+      return Intl.getCanonicalLocales(language).length > 0
+    }
+    catch {
+      return false
+    }
+  })
+
+  const matchedLocale = match(supportedLanguages, normalizedLocales, i18n.defaultLocale) as Locale
   return matchedLocale
 }

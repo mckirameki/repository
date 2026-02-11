@@ -1,15 +1,5 @@
-import type { FC } from 'react'
-import React from 'react'
+import OutrunGame from '@/app/components/outrun-game'
 
-import type { IMainProps } from '@/app/components'
-import Main from '@/app/components'
-
-const App: FC<IMainProps> = ({
-  params,
-}: any) => {
-  return (
-    <Main params={params} />
-  )
+export default function Page() {
+  return <OutrunGame />
 }
-
-export default React.memo(App)
